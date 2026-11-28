@@ -14,6 +14,9 @@ public class GerenciadorDialogo : MonoBehaviour
     [SerializeField] private Image imagemAvatar;
     [SerializeField] private GameObject caixaDialogo;
 
+    [Header("Conclusão de Fase")]
+    [SerializeField] private DialogoDados dialogoConclusaoOS;
+
     private DialogoDados dialogoEmFila;
     private bool jogoPausado = false;
     private bool estavaAtivoAntesDoPause = false;
@@ -166,5 +169,15 @@ public class GerenciadorDialogo : MonoBehaviour
 
         caixaDialogo.SetActive(false);
         indexListaDialogos = 0;
+
+        if (dialogoAtual != null && dialogoAtual == dialogoConclusaoOS)
+        {
+            dialogoAtual = null;
+            TelaMissaoConcluida telaConclusao = FindFirstObjectByType<TelaMissaoConcluida>(FindObjectsInactive.Include);
+            if (telaConclusao != null)
+            {
+                telaConclusao.ExibirConclusao();
+            }
+        }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,7 @@ public class GerenciadorAudio : MonoBehaviour
     [SerializeField] private AudioClip somClique;
     [SerializeField] private AudioClip somAcerto;
     [SerializeField] private AudioClip somErro;
+    [SerializeField] private AudioClip somVitoria;
 
     [Header("Audios EPIs")]
     [SerializeField]  private AudioClip somOculos;
@@ -91,31 +93,36 @@ public class GerenciadorAudio : MonoBehaviour
         }
     }
 
+    public void TocarSomVitoria()
+    {
+        if(fonteSFX != null && somVitoria != null)
+        {
+            fonteSFX.PlayOneShot(somVitoria);
+        }
+    }
+
     public void TocarSomEPI(string nomeEPI)
     {
-        if (nomeEPI == "Óculos")
+        switch (nomeEPI)
         {
-            fonteSFX.PlayOneShot(somOculos);
-        }
-        else if (nomeEPI == "Avental")
-        {
-            fonteSFX.PlayOneShot(somAvental);
-        }
-        else if (nomeEPI == "Calçados de Segurança")
-        {
-            fonteSFX.PlayOneShot(somCalcados);
-        }
-        else if (nomeEPI == "Luvas Químicas")
-        {
-            fonteSFX.PlayOneShot(somLuvas);
-        }
-        else if (nomeEPI == "Protetor Auricular")
-        {
-            fonteSFX.PlayOneShot(somProtetor);
-        }
-        else
-        {
-            Debug.Log("EPI nao cadastrado nos audios");
+            case "Óculos":
+                fonteSFX.PlayOneShot(somOculos);
+                break;
+            case "Avental":
+                fonteSFX.PlayOneShot(somAvental);
+                break;
+            case "Calçados de Segurança":
+                fonteSFX.PlayOneShot(somCalcados);
+                break;
+            case "Luvas Químicas":
+                fonteSFX.PlayOneShot(somLuvas);
+                break;
+            case "Protetor Auricular":
+                fonteSFX.PlayOneShot(somProtetor);
+                break;
+            default:
+                Debug.Log("EPI nao cadastrado nos audios");
+                break;
         }
     }
 }
