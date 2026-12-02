@@ -1,21 +1,22 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class GerenciadorDialogo : MonoBehaviour
 {
-    [Header("Referência dos Dados")]
-    [SerializeField] private DialogoDados dialogoAtual;
-    private int indexListaDialogos = 0;
-
     [Header("Componentes da UI")]
     [SerializeField] private TextMeshProUGUI campoNome;
     [SerializeField] private TextMeshProUGUI campoTexto;
     [SerializeField] private Image imagemAvatar;
     [SerializeField] private GameObject caixaDialogo;
 
-    [Header("Conclusão de Fase")]
+    [Header("Conclusão de Fase e Eventos")]
     [SerializeField] private DialogoDados dialogoConclusaoOS;
+    [SerializeField] private DialogoDados dialogoDrenagemConcluida;
+
+    private DialogoDados dialogoAtual;
+    private int indexListaDialogos = 0;
+    private int ultimaEtapaRegistrada = 0;
 
     private DialogoDados dialogoEmFila;
     private bool jogoPausado = false;
@@ -59,17 +60,17 @@ public class GerenciadorDialogo : MonoBehaviour
 
     public int RetornarValorDeEtapa()
     {
-        if (dialogoEmFila != null)
+        if (dialogoEmFila != null && dialogoEmFila.etapa > 0)
         {
             return dialogoEmFila.etapa;
         }
 
-        if (dialogoAtual != null)
+        if (dialogoAtual != null && dialogoAtual.etapa > 0)
         {
             return dialogoAtual.etapa;
         }
 
-        return 0; // Nenhuma etapa/diálogo iniciado ainda
+        return ultimaEtapaRegistrada;
     }
 
     public void AvancarParaProximaFala()
@@ -93,6 +94,10 @@ public class GerenciadorDialogo : MonoBehaviour
         if (novoDialogo == null) return;
 
         dialogoAtual = novoDialogo;
+        if (novoDialogo.etapa > 0)
+        {
+            ultimaEtapaRegistrada = novoDialogo.etapa;
+        }
         indexListaDialogos = 0;
 
         if (jogoPausado)
@@ -168,11 +173,25 @@ public class GerenciadorDialogo : MonoBehaviour
         }
 
         caixaDialogo.SetActive(false);
+        DialogoDados dialogoFinalizado = dialogoAtual;
+        dialogoAtual = null;
         indexListaDialogos = 0;
 
-        if (dialogoAtual != null && dialogoAtual == dialogoConclusaoOS)
+        if (dialogoFinalizado == null) return;
+
+        // 1. Trava a Vista Traseira somente após fechar o diálogo do dreno
+        if (dialogoFinalizado == dialogoDrenagemConcluida)
         {
-            dialogoAtual = null;
+            ControladorVistasRedutor cvr = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
+            if (cvr != null)
+            {
+                cvr.DefinirEstadoVista("Traseira", false);
+            }
+        }
+
+        // 2. Abre a tela de conclusão da OS
+        if (dialogoFinalizado == dialogoConclusaoOS)
+        {
             TelaMissaoConcluida telaConclusao = FindFirstObjectByType<TelaMissaoConcluida>(FindObjectsInactive.Include);
             if (telaConclusao != null)
             {

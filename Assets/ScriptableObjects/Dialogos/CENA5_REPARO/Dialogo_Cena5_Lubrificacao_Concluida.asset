@@ -17,3 +17,9 @@ MonoBehaviour:
   - falaPersonagem: "N\xEDvel exato na marca vermelha! O redutor est\xE1 devidamente
       lubrificado com \xD3leo ISO VG 220. Agora j\xE1 podemos fechar a carca\xE7a."
     spritePersonagem: {fileID: 21300000, guid: bf8b3ae70c7ca7045b87140700bbb0f7, type: 3}
+  - falaPersonagem: "Volte para a Vis\xE3o LATERAL e CLIQUE na \xE1rea onde devemos
+      recolocar a carca\xE7a que retiramos e montar novamente o Redutor. "
+    spritePersonagem: {fileID: 21300000, guid: 38c2ba6a9e0c8e748a115ec2e797f634, type: 3}
+  - falaPersonagem: "\xC9 s\xF3 encaixar a carca\xE7a e rosquear os parafusos, \xE9
+      moleza!! (Apenas CLIQUE na regi\xE3o superior para simplificar o processo)"
+    spritePersonagem: {fileID: 21300000, guid: c57bf43218e482a459a133201d8bd284, type: 3}

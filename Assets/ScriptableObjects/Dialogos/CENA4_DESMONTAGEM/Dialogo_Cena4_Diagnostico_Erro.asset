@@ -17,4 +17,4 @@ MonoBehaviour:
   - falaPersonagem: "Hmm, n\xE3o parece ser esse o problema principal. Confira  com
       mais aten\xE7\xE3o o interior do Redutor para ver se n\xE3o tem alguma pe\xE7a
       com defeito ou quebrada..."
-    spritePersonagem: {fileID: 21300000, guid: c57bf43218e482a459a133201d8bd284, type: 3}
+    spritePersonagem: {fileID: 21300000, guid: a5e8a11e1d621664da1f4d1c7e045ab2, type: 3}

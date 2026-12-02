@@ -15,5 +15,5 @@ MonoBehaviour:
   etapa: 5
   linhasDialogo:
   - falaPersonagem: "Calma l\xE1! Antes de mexer nas engrenagens, precisamos abrir
-      a carca\xE7a do redutor e registrar o diagn\xF3stico correto na prancheta."
+      a carca\xE7a do redutor e registrar o diagn\xF3stico correto na PRANCHETA."
     spritePersonagem: {fileID: 21300000, guid: a5e8a11e1d621664da1f4d1c7e045ab2, type: 3}

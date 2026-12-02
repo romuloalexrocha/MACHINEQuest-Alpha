@@ -19,6 +19,6 @@ MonoBehaviour:
       qual pe\xE7a precisa ser substitu\xEDda."
     spritePersonagem: {fileID: 21300000, guid: bf8b3ae70c7ca7045b87140700bbb0f7, type: 3}
   - falaPersonagem: "CLIQUE na engrenagem quebrada para retir\xE1-la, depois v\xE1
-      para a MESA de INSUMOS e procure uma engrenagem nova com o mesmo di\xE2metro
+      para a MESA de FERRAMENTAS e procure uma engrenagem nova com o mesmo di\xE2metro
       e n\xFAmero de dentes."
     spritePersonagem: {fileID: 21300000, guid: bf8b3ae70c7ca7045b87140700bbb0f7, type: 3}

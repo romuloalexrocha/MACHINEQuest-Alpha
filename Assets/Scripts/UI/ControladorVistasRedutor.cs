@@ -114,4 +114,22 @@ public class ControladorVistasRedutor : MonoBehaviour
             }
         }
     }
+
+    public void AtualizarSpriteVista(string nomeAlvo, Sprite novoSprite)
+    {
+        if (vistas == null || novoSprite == null) return;
+
+        for (int i = 0; i < vistas.Length; i++)
+        {
+            if (vistas[i].nomeVista.Equals(nomeAlvo, System.StringComparison.OrdinalIgnoreCase))
+            {
+                vistas[i].spriteRedutor = novoSprite;
+                if (indiceAtual == i && spriteRendererRedutor != null)
+                {
+                    spriteRendererRedutor.sprite = novoSprite;
+                }
+                return;
+            }
+        }
+    }
 }

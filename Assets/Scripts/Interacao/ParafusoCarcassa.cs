@@ -101,4 +101,13 @@ public class ParafusoCarcassa : MonoBehaviour, IClicavel
             }
         }
     }
+
+    public void ReexibirParafusoFechado()
+    {
+        if (srParafuso == null) srParafuso = GetComponent<SpriteRenderer>();
+        if (colParafuso == null) colParafuso = GetComponent<Collider2D>();
+
+        if (srParafuso != null) srParafuso.enabled = true;
+        if (colParafuso != null) colParafuso.enabled = false;
+    }
 }

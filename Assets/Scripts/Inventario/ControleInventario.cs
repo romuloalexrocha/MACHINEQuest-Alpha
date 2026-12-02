@@ -27,7 +27,10 @@ public class ControleInventario : MonoBehaviour
         {
             iconeItemEquipado.raycastTarget = false; // Garante que nunca bloqueará cliques na cena
             iconeItemEquipado.enabled = false;
+            iconeItemEquipado.preserveAspect = true;
         }
+
+        AtualizarInterface();
     }
 
     private void Update()

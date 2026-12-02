@@ -15,5 +15,5 @@ MonoBehaviour:
   etapa: 5
   linhasDialogo:
   - falaPersonagem: "Precisamos substituir essa engrenagem quebrada. Retire a pe\xE7a
-      danificada e pegue uma nova na caixa de pe\xE7as \xE0 DIREITA."
+      danificada e pegue uma nova na mesa de FERRAMENTAS."
     spritePersonagem: {fileID: 21300000, guid: c57bf43218e482a459a133201d8bd284, type: 3}

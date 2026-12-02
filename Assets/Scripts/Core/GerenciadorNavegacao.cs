@@ -12,7 +12,7 @@ public class GerenciadorNavegacao : MonoBehaviour
     [Header("Trava de EPIs")]
     [SerializeField] private GerenciadorEPI gerenciadorEPI;
     [SerializeField] private GerenciadorDialogo gerenciadorDialogo;
-    [SerializeField] private DialogoDados dialogoFaltamEPIs;
+    //[SerializeField] private DialogoDados dialogoFaltamEPIs;
 
     [Header("Diálogos Orientativos de Vista do Redutor")]
     [SerializeField] private int etapaPosicionarBandeja = 3;
@@ -36,7 +36,12 @@ public class GerenciadorNavegacao : MonoBehaviour
 
     void Start()
     {
-        if(cvr == null)
+        if (gerenciadorDialogo == null)
+        {
+            gerenciadorDialogo = FindFirstObjectByType<GerenciadorDialogo>(FindObjectsInactive.Include);
+        }
+
+        if (cvr == null)
         {
             cvr = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
         }
@@ -59,14 +64,14 @@ public class GerenciadorNavegacao : MonoBehaviour
 
     public void IrParaBancadaPrincipal()
     {
-        if (gerenciadorEPI != null && !gerenciadorEPI.TodosEPIsColetados())
-        {
-            if (gerenciadorDialogo != null && dialogoFaltamEPIs != null)
-            {
-                gerenciadorDialogo.IniciarDialogo(dialogoFaltamEPIs);
-            }
-            return;
-        }
+        //if (gerenciadorEPI != null && !gerenciadorEPI.TodosEPIsColetados())
+        //{
+        //    if (gerenciadorDialogo != null && dialogoFaltamEPIs != null)
+        //    {
+        //        gerenciadorDialogo.IniciarDialogo(dialogoFaltamEPIs);
+        //    }
+        //    return;
+        //}
 
         MoverCamera(visaoBancadaPrincipal);
         VerificarDialogoOrientativoRedutor();
@@ -74,9 +79,16 @@ public class GerenciadorNavegacao : MonoBehaviour
 
     private void VerificarDialogoOrientativoRedutor()
     {
+        if (gerenciadorDialogo == null)
+            gerenciadorDialogo = FindFirstObjectByType<GerenciadorDialogo>(FindObjectsInactive.Include);
+
+        if (cvr == null)
+            cvr = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
+
         if (gerenciadorDialogo == null) return;
 
         int etapaAtual = gerenciadorDialogo.RetornarValorDeEtapa();
+        Debug.Log("Etapa atual ao voltar para bancada: " + etapaAtual);
 
         if (etapaAtual == etapaPosicionarBandeja && !jaOrientouVistaBandeja && dialogoOrientacaoVistaBandeja != null)
         {

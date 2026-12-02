@@ -58,7 +58,7 @@ public class PlugueDreno : MonoBehaviour, IClicavel
             if (gd != null && dialogoDrenouOleo != null && dialogoCarcassa != null)
             {
                 gd.IniciarDialogoEmSequencia(dialogoDrenouOleo, dialogoCarcassa);
-                cvr.DefinirEstadoVista("Traseira", false);
+                // cvr.DefinirEstadoVista("Traseira", false);
             }
 
             // Desativa o colisor do PlugueDreno para evitar cliques repetidos

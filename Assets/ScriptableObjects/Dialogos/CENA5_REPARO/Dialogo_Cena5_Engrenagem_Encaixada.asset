@@ -15,6 +15,11 @@ MonoBehaviour:
   etapa: 5
   linhasDialogo:
   - falaPersonagem: "Perfeito! Com a pe\xE7a trocada e antes de fechar a carca\xE7a,
-      precisamos repor o lubrificante correto. Selecione o \xF3leo ISO VG 220 na
-      mesa de equipamentos \xE0 DIREITA."
+      precisamos repor o lubrificante correto."
+    spritePersonagem: {fileID: 21300000, guid: bf8b3ae70c7ca7045b87140700bbb0f7, type: 3}
+  - falaPersonagem: "Para este modelo de Redutor usamos o \xF3leo ISO VG 220, tem
+      um l\xE1 na mesa de INSUMOS."
+    spritePersonagem: {fileID: 21300000, guid: bf8b3ae70c7ca7045b87140700bbb0f7, type: 3}
+  - falaPersonagem: "A\xED, \xE9 s\xF3 CLICAR no Redutor para come\xE7ar a lubrifica\xE7\xE3o,
+      tomando cuidado para n\xE3o deixar o \xF3leo transbordar e desperdi\xE7ar recursos!"
     spritePersonagem: {fileID: 21300000, guid: bf8b3ae70c7ca7045b87140700bbb0f7, type: 3}

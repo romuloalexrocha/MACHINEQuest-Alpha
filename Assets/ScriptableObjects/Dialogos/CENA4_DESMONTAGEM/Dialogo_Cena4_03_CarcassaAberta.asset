@@ -15,7 +15,8 @@ MonoBehaviour:
   etapa: 4
   linhasDialogo:
   - falaPersonagem: "\xD3timo, a carca\xE7a est\xE1 aberta! Troque para a Vis\xE3o
-      SUPERIOR, observe bem o interior do Redutor, procure algo defeituoso e, assim
-      que achar, CLIQUE na prancheta no canto inferior esquerdo e marque o defeito
-      correspondente."
+      SUPERIOR, observe bem o interior do Redutor, procure algum defeito..."
+    spritePersonagem: {fileID: 21300000, guid: 9574c8d87d195d449a0cd263ffc2a5ac, type: 3}
+  - falaPersonagem: Assim que achar, CLIQUE na PRANCHETA no canto inferior esquerdo
+      e marque o defeito correspondente.
     spritePersonagem: {fileID: 21300000, guid: 9574c8d87d195d449a0cd263ffc2a5ac, type: 3}

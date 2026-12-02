@@ -11,11 +11,11 @@ public class BotoesGiroUI : MonoBehaviour
     [Header("Indicador de Visão na Tela")]
     [SerializeField] private TextMeshProUGUI textoVisaoAtual;
 
-    private ControladorVistasRedutor controladorRedutor;
+    private ControladorVistasRedutor cvr;
 
     private void Start()
     {
-        controladorRedutor = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
+        cvr = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
 
         if (botaoGirarEsquerda != null)
         {
@@ -45,24 +45,24 @@ public class BotoesGiroUI : MonoBehaviour
 
     private void ClicarEsquerda()
     {
-        if (controladorRedutor == null)
-            controladorRedutor = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
+        if (cvr == null)
+            cvr = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
 
-        if (controladorRedutor != null)
+        if (cvr != null)
         {
-            controladorRedutor.GirarEsquerda();
+            cvr.GirarEsquerda();
             AtualizarTextoVisao();
         }
     }
 
     private void ClicarDireita()
     {
-        if (controladorRedutor == null)
-            controladorRedutor = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
+        if (cvr == null)
+            cvr = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
 
-        if (controladorRedutor != null)
+        if (cvr != null)
         {
-            controladorRedutor.GirarDireita();
+            cvr.GirarDireita();
             AtualizarTextoVisao();
         }
     }
@@ -71,12 +71,12 @@ public class BotoesGiroUI : MonoBehaviour
     {
         if (textoVisaoAtual == null) return;
 
-        if (controladorRedutor == null)
-            controladorRedutor = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
+        if (cvr == null)
+            cvr = FindFirstObjectByType<ControladorVistasRedutor>(FindObjectsInactive.Include);
 
-        if (controladorRedutor != null)
+        if (cvr != null)
         {
-            string nomeVista = controladorRedutor.ObterNomeVistaAtual();
+            string nomeVista = cvr.ObterNomeVistaAtual();
             if (!string.IsNullOrEmpty(nomeVista))
             {
                 textoVisaoAtual.text = "Visão " + nomeVista.ToUpper();
